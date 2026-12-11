@@ -1,0 +1,206 @@
+@import url('https://googleapis.com');
+
+
+:root {
+  --ink: #f4f1ea;          /* ღია კრემისფერი ტექსტი */
+  --bg: #0c0c0e;           /* ღრმა შავი ფონი */
+  --card-bg: #16161a;      /* ბარათების/გრაფიკების მუქი ფონი */
+  --red: #b8293d;          /* კინემატოგრაფიული მუქი წითელი აქცენტი */
+  --grey: #26262c;         /* ნაცრისფერი კონტურები */
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans Georgian", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* მთავარი ეკრანი ფონური ფოტოთი */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  /* დაბნელებული ფონური ფოტო */
+  background: linear-gradient(rgba(12, 12, 14, 0.78), rgba(12, 12, 14, 0.92)),
+              url('images/code.jpg') center/cover no-repeat;
+  border-bottom: 1px solid var(--red);
+}
+
+.hero h1 {
+  font-family: "Noto Serif Georgian", serif;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.big {
+  font-family: "Noto Serif Georgian", serif;
+  font-size: clamp(4.5rem, 14vw, 10rem);
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.hero p:not(.big) {
+  max-width: 38rem;
+  font-size: 1.15rem;
+  color: #c9c5bd;
+}
+
+.hero a {
+  margin-top: 2.5rem;
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--red);
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.hero a:hover, .hero a:focus {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* სექციები */
+section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+h2 {
+  font-family: "Noto Serif Georgian", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 1.2rem;
+  color: var(--white);
+}
+
+section p {
+  max-width: 42rem;
+  margin-bottom: 1.2rem;
+  color: #d0ccc4;
+  font-size: 1.05rem;
+}
+
+/* გრაფიკების ბლოკი */
+.chart {
+  margin-top: 2rem;
+  min-height: 450px;
+  background: var(--card-bg);
+  border: 1px solid var(--grey);
+  border-top: 3px solid var(--ink);
+  padding: 1rem;
+}
+
+.chart iframe { width: 100%; height: 500px; border: 0; }
+.alarm .chart { border-top-color: var(--red); }
+
+/* გაყოფილი სექციები (ფოტო + ტექსტი) */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.split img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  background: var(--grey);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  filter: contrast(1.05) brightness(0.9);
+}
+
+.reverse img { order: 2; }
+
+/* ქვედა ნაწილი (Footer) */
+footer {
+  background: #070709;
+  color: #8a867e;
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+footer a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .split { grid-template-columns: 1fr; }
+  .reverse img { order: 0; }
+  /* 1. მთავარი ეკრანის მოძრავი ფონი (Ken Burns Effect) */
+.hero {
+  overflow: hidden;
+  background: none; /* ძველ ფონს ვთიშავთ, რომ მოძრავი ფენა დავადოთ */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  background: linear-gradient(rgba(12, 12, 14, 0.72), rgba(12, 12, 14, 0.94)),
+              url('images/code.jpg') center/cover no-repeat;
+  z-index: -1;
+  animation: slowZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1%, -1%); }
+}
+
+/* 2. სექციების რბილი ამოცურება სქროლვისას */
+section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. მოძრავი ნათება (Ambient Glow) ფონზე */
+body::after {
+  content: "";
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(184, 41, 61, 0.12) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -2;
+  animation: pulseGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { transform: translate(-60%, -40%) scale(0.9); }
+  100% { transform: translate(-40%, -60%) scale(1.2); }
+}
